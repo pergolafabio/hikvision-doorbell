@@ -290,6 +290,16 @@ def redact_card_numbers(text: str) -> str:
     return re.sub(r'("cardNo"\s*:\s*")(?:[^"\\]|\\.)*', r"\1***", text, flags=re.IGNORECASE)
 
 
+def redact_url(url: str) -> str:
+    """Drop credentials, query and fragment from HTTP(S) and media-source URLs."""
+    return re.sub(
+        r"^((?:https?|media-source)://)(?:[^/?#]*@)?([^?#]*).*",
+        r"\1\2",
+        url,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+
+
 def call_ISAPI(
     sdk: CDLL,
     user_id: int,
