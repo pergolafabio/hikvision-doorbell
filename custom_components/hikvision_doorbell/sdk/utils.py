@@ -291,9 +291,9 @@ def redact_card_numbers(text: str) -> str:
 
 
 def redact_url(url: str) -> str:
-    """Drop credentials, query and fragment from HTTP(S) and media-source URLs."""
+    """Drop credentials, query and fragment from an HTTP(S) URL; return anything else unchanged."""
     return re.sub(
-        r"^((?:https?|media-source)://)(?:[^/?#]*@)?([^?#]*).*",
+        r"^(https?://)(?:[^/?#]*@)?([^?#]*).*",
         r"\1\2",
         url,
         flags=re.IGNORECASE | re.DOTALL,
